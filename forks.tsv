@@ -1,0 +1,4 @@
+fork	upstream	branch	engine_id	builds	keep_workflows	drop_workflows
+omnicapsule-gen4recomp	sohamb117/gen4recomp	main	gen4recomp	self	omnicapsule-release.yml	-
+omnicapsule-zakuro	fearkov/zakuro	main	3dsrecomp-zakuro	self	omnicapsule-release.yml,ci.yml	-
+omnicapsule-3dsrecomp	fearkov/3dsrecomp	main	3dsrecomp-zakuro	omnicapsule-zakuro	ci.yml	-
