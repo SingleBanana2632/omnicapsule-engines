@@ -80,13 +80,18 @@ pin() { # engine_id building_fork
     local id="$1" repo="$OWNER/$2" tag old tmp
     tag=$(gh release list -R "$repo" --limit 1 --json tagName -q '.[0].tagName') || { fail "cannot list releases of $repo"; return 1; }
     [ -n "$tag" ] || { fail "$repo has no release"; return 1; }
+    # "tag version": the version the app's update check reads follows the tag only for the first (preferred) release source.
     old=$(jq -r --arg id "$id" --arg repo "$repo" \
-        '.engines[] | select(.id == $id) | .sources[] | select(.kind == "upstream_release" and .repo == $repo) | .pinned_tag' "$REGISTRY")
+        '.engines[] | select(.id == $id) | ([.sources[] | select(.kind == "upstream_release")][0].repo == $repo) as $first
+         | .pinned_version as $version | .sources[] | select(.kind == "upstream_release" and .repo == $repo)
+         | "\(.pinned_tag) \(if $first then $version else .pinned_tag end)"' "$REGISTRY")
     [ -n "$old" ] || { fail "registry has no release source $repo for $id"; return 1; }
-    if [ "$old" = "$tag" ]; then summary "pin already $tag"; return 0; fi
+    if [ "$old" = "$tag $tag" ]; then summary "pin already $tag"; return 0; fi
     tmp=$(mktemp)
     jq --arg id "$id" --arg repo "$repo" --arg tag "$tag" --arg today "$(date -u +%F)" \
-        '.updated_at = $today | (.engines[] | select(.id == $id) | .sources[] | select(.kind == "upstream_release" and .repo == $repo) | .pinned_tag) = $tag' \
+        '.updated_at = $today | (.engines[] | select(.id == $id)) |=
+            ((if [.sources[] | select(.kind == "upstream_release")][0].repo == $repo then .pinned_version = $tag else . end)
+             | (.sources[] | select(.kind == "upstream_release" and .repo == $repo) | .pinned_tag) = $tag)' \
         "$REGISTRY" > "$tmp" || { fail "jq failed"; return 1; }
     cp "$tmp" "$REGISTRY"
     git -C "$ROOT" -c user.name=omnicapsule-sync -c user.email=sync@omnicapsule.invalid \
