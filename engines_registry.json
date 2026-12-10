@@ -91,7 +91,7 @@
       "port_folder": "Pokemon-3dsrecomp-zakuro",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-zakuro", "tag_filter": "build-*", "pinned_tag": "build-077628c-5818d6c",
+        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-zakuro", "tag_filter": "build-*", "pinned_tag": "build-3483e6f-1f4a88b",
          "assets": {"windows-x86_64": "omnicapsule-3ds-windows-x64.zip", "linux-x86_64": "omnicapsule-3ds-linux-x64.tar.gz"}},
         {"kind": "local_build", "repo": "https://github.com/fearkov/zakuro"}
       ]
