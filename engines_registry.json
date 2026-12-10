@@ -137,10 +137,10 @@
       "binary_glob": "*swsh*",
       "launch_args": ["{rom_path}"],
       "save_type": "directory",
-      "save_dir_template": "save/save_0",
+      "save_dir_template": "save-{short_game_id}",
       "preserve_logs_dir": "logs",
       "port_system": "Switch",
-      "port_folder": "PokemonSwordShield-swsh-recomp",
+      "port_folder": "PokemonSword-SwShRecomp",
       "prepare": "none",
       "sources": [
         {"kind": "upstream_release", "repo": "raulzrrs/swsh-recomp", "tag_filter": "semver", "pinned_tag": "v0.3.3", "assets": {"windows-x86_64": "SwShRecomp-*-windows.zip"}},
@@ -223,6 +223,7 @@
       "preserve_logs_dir": "logs",
       "port_system": "Switch",
       "port_folder": "PokemonScarletViolet-PokiNative",
+      "port_folders": {"pokemon-scarlet": "PokemonScarlet-PokiNative", "pokemon-violet": "PokemonViolet-PokiNative"},
       "prepare": "per_rom",
       "sources": [
         {"kind": "upstream_release", "repo": "privacymatters42069-del/PokiNative", "tag_filter": "semver", "pinned_tag": "0.5.0", "assets": {"windows-x86_64": "PokiNative-*-Windows-x64.zip", "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"}},
