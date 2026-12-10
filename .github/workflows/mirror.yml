@@ -1,0 +1,28 @@
+# Mirror the pinned upstream releases of download-only engines into releases of this repo.
+name: Mirror releases
+on:
+  push:
+    branches: [main]
+    paths: [engines_registry.json]
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print what would be mirrored
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: { group: mirror, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash scripts/mirror.sh
