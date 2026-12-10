@@ -82,7 +82,7 @@
       "upstream_repo": "https://github.com/fearkov/zakuro",
       "recompiler_repo": "https://github.com/fearkov/3dsrecomp",
       "fallback_repos": [],
-      "pinned_version": "0.1.0",
+      "pinned_version": "build-3483e6f-1f4a88b",
       "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
       "binary_glob": "zakuro*",
       "launch_args": ["{rom_path}"],
