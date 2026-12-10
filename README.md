@@ -13,7 +13,7 @@ The launcher reads `engines_registry.json` from `main`:
   A manual run with `dry_run` only prints what it would do.
 - `mirror.yml` (`scripts/mirror.sh`, on registry changes, weekly and on demand): copies the pinned upstream release
   assets of download-only engines, unmodified and with the upstream license, into `mirror-<engine>-<tag>` releases
-  here. Engines whose upstream has no license file are skipped.
+  here. Engines whose upstream has no license file are skipped, except those listed in `ALLOW_UNLICENSED`.
 
 ## Forks (`forks.tsv`)
 | Fork | Upstream | Engine | Built by |
