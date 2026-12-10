@@ -8,8 +8,6 @@ OWNER=SingleBanana2632
 SELF="$OWNER/omnicapsule-engines"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DRY_RUN="${DRY_RUN:-0}"
-# Upstreams without a license file that we mirror anyway, until their author objects.
-ALLOW_UNLICENSED=" Hailey-Ross/gen4recomp "
 FAILED=0
 
 log() { echo "[$id] $*"; }
@@ -22,9 +20,7 @@ mirror_engine() { # id repo tag globs(space separated)
     if gh release view "$tag" -R "$SELF" >/dev/null 2>&1; then summary "$tag exists"; return 0; fi
     licenses=$(gh api "repos/$repo/contents?ref=$pinned" -q '.[] | select(.type == "file" and (.name | test("^(LICENSE|LICENCE|COPYING)"; "i"))) | .name') ||
         { fail "cannot list $repo at $pinned"; return 1; }
-    if [ -z "$licenses" ] && [[ "$ALLOW_UNLICENSED" != *" $repo "* ]]; then
-        summary "skipped: $repo has no license file at $pinned"; return 0
-    fi
+    [ -n "$licenses" ] || { summary "skipped: $repo has no license file at $pinned"; return 0; }
     if [ "$DRY_RUN" = 1 ]; then summary "would create $tag from $repo $pinned ($globs; $(echo $licenses))"; return 0; fi
 
     dir=$(mktemp -d)
@@ -35,12 +31,11 @@ mirror_engine() { # id repo tag globs(space separated)
     done
     (cd "$dir" && for f in *; do sha256sum "$f" > "$f.sha256" || exit 1; done) || { fail "checksum failed"; return 1; }
     while IFS= read -r lic; do
-        [ -n "$lic" ] || continue
         gh api -H "Accept: application/vnd.github.raw" "repos/$repo/contents/$lic?ref=$pinned" > "$dir/$lic" ||
             { fail "cannot download $lic"; return 1; }
     done <<< "$licenses"
     gh release create "$tag" "$dir"/* -R "$SELF" --latest=false --title "$tag" \
-        --notes "Unmodified mirror for OmniCapsule of https://github.com/$repo release $pinned.${licenses:+ License included.}" ||
+        --notes "Unmodified mirror for OmniCapsule of https://github.com/$repo release $pinned; license included." ||
         { fail "cannot create $tag"; return 1; }
     rm -rf -- "$dir"
     summary "created $tag"
