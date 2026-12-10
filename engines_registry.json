@@ -35,7 +35,7 @@
       "games": ["ruby", "sapphire", "emerald", "diamond", "pearl", "platinum", "heartgold", "soulsilver", "black", "white"],
       "upstream_repo": "https://github.com/sohamb117/gen4recomp",
       "fallback_repos": [],
-      "pinned_version": "windows-f46edf396",
+      "pinned_version": "build-64c58c9ef",
       "acquisition_modes": ["managed_release", "local_build", "custom_url", "byob"],
       "binary_glob": "nativeplat*",
       "launch_args": ["--game", "{game_id}", "--slot", "{slot_name}"],
@@ -45,10 +45,10 @@
       "port_folder": "Pokemon-gen4recomp",
       "prepare": "per_rom",
       "sources": [
+        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-gen4recomp", "tag_filter": "build-*", "pinned_tag": "build-64c58c9ef",
+         "assets": {"windows-x86_64": "nativeplat-windows-x64.zip", "linux-x86_64": "nativeplat-linux-x64.tar.gz"}},
         {"kind": "upstream_release", "repo": "Hailey-Ross/gen4recomp", "tag_filter": "windows-*", "pinned_tag": "windows-f46edf396",
          "assets": {"windows-x86_64": "nativeplat-windows-x64.zip", "linux-x86_64": "nativeplat-linux-x64.tar.gz"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-gen4recomp", "tag_filter": "build-*", "pinned_tag": "build-424435bbd",
-         "assets": {"windows-x86_64": "nativeplat-windows-x64.zip"}},
         {"kind": "local_build", "repo": "https://github.com/sohamb117/gen4recomp", "ref": "main"}
       ]
     },
