@@ -28,11 +28,11 @@
     {
       "id": "gen4recomp",
       "name": "gen4recomp (nativeplat)",
-      "description": "Native PC recompilation runtime for Gen 3–5 (RSE, DPPt, HGSS, Black/White) with portable multi-slot saves.",
+      "description": "Native PC recompilation runtime for Gen 3–5 (RSE, DPPt, HGSS) with portable multi-slot saves.",
       "adapter": "gen4recomp",
       "status": "active",
-      "generations": [3, 4, 5],
-      "games": ["ruby", "sapphire", "emerald", "diamond", "pearl", "platinum", "heartgold", "soulsilver", "black", "white"],
+      "generations": [3, 4],
+      "games": ["ruby", "sapphire", "emerald", "diamond", "pearl", "platinum", "heartgold", "soulsilver"],
       "upstream_repo": "https://github.com/sohamb117/gen4recomp",
       "fallback_repos": [],
       "pinned_version": "build-64c58c9ef",
@@ -50,6 +50,28 @@
         {"kind": "upstream_release", "repo": "Hailey-Ross/gen4recomp", "tag_filter": "windows-*", "pinned_tag": "windows-f46edf396",
          "assets": {"windows-x86_64": "nativeplat-windows-x64.zip", "linux-x86_64": "nativeplat-linux-x64.tar.gz"}},
         {"kind": "local_build", "repo": "https://github.com/sohamb117/gen4recomp", "ref": "main"}
+      ]
+    },
+    {
+      "id": "bw-eidos",
+      "name": "eidos (Black & White)",
+      "description": "Native Pokémon Black / White port; saves and game data stay in its port folder.",
+      "adapter": "eidos",
+      "status": "active",
+      "generations": [5],
+      "games": ["black", "white"],
+      "upstream_repo": "https://github.com/Project-Holon/eidos",
+      "fallback_repos": [],
+      "pinned_version": "v0.2.9",
+      "acquisition_modes": ["managed_release", "custom_url", "byob"],
+      "binary_glob": "eidos*",
+      "save_type": "file",
+      "requires_portable_marker": true,
+      "port_system": "NDS",
+      "port_folder": "PokemonBW-eidos",
+      "prepare": "per_rom",
+      "sources": [
+        {"kind": "upstream_release", "repo": "Project-Holon/eidos", "tag_filter": "semver", "pinned_tag": "v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}}
       ]
     },
     {
