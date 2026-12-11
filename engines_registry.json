@@ -579,7 +579,7 @@
       ],
       "upstream_repo": "https://github.com/Hexveil404/PokeZ-ARecomp",
       "fallback_repos": [],
-      "pinned_version": "v0.1.30",
+      "pinned_version": "v0.1.31",
       "acquisition_modes": [
         "managed_release",
         "quiver_autodiscovery",
@@ -602,7 +602,7 @@
           "kind": "upstream_release",
           "repo": "Hexveil404/PokeZ-ARecomp",
           "tag_filter": "semver",
-          "pinned_tag": "v0.1.30",
+          "pinned_tag": "v0.1.31",
           "assets": {
             "windows-x86_64": "ZA-Recomp-windows.zip",
             "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"
