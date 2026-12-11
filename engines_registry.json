@@ -71,7 +71,8 @@
       "port_folder": "PokemonBW-eidos",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "Project-Holon/eidos", "tag_filter": "semver", "pinned_tag": "v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}}
+        {"kind": "upstream_release", "repo": "Project-Holon/eidos", "tag_filter": "semver", "pinned_tag": "v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}},
+        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-bw-eidos-*", "pinned_tag": "mirror-bw-eidos-v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}}
       ]
     },
     {
