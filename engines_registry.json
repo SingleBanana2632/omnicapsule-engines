@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "notes": "Pinned upstream references for pokelauncher. All engines support BYOB Local Folder and Custom Fork URL overrides so upstream removals never break installed games.",
   "engines": [
     {
@@ -9,20 +9,52 @@
       "description": "Stripped MIT headless Gen 1–3 static recompilation runtime (per-game builds, SDL2/GLSL shaders, QoL hooks, pure raw .sav Save Vault).",
       "adapter": "pokerecomp_gen1_3",
       "status": "active",
-      "generations": [1, 2, 3],
-      "games": ["red", "blue", "yellow", "gold", "silver", "crystal", "ruby", "sapphire", "emerald", "firered", "leafgreen"],
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby",
+        "sapphire",
+        "emerald",
+        "firered",
+        "leafgreen"
+      ],
       "upstream_repo": "https://github.com/SingleBanana2632/omnicapsule-gen1-3",
       "fallback_repos": [],
       "pinned_version": "0.1.0",
-      "acquisition_modes": ["local_build", "custom_url", "byob"],
+      "acquisition_modes": [
+        "local_build",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "pokerecomp-gen1-3*",
-      "launch_args": ["--game", "{game_id}", "--save-dir", "{slot_dir}", "--rom", "{rom_path}", "--config", "{config_path}"],
+      "launch_args": [
+        "--game",
+        "{game_id}",
+        "--save-dir",
+        "{slot_dir}",
+        "--rom",
+        "{rom_path}",
+        "--config",
+        "{config_path}"
+      ],
       "save_type": "file",
       "port_system": "Multi-system",
       "port_folder": "Pokemon-PokeRecompGen1-3",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "local_build", "repo": "https://github.com/SingleBanana2632/omnicapsule-gen1-3"}
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/SingleBanana2632/omnicapsule-gen1-3"
+        }
       ]
     },
     {
@@ -31,25 +63,67 @@
       "description": "Native PC recompilation runtime for Gen 3–5 (RSE, DPPt, HGSS) with portable multi-slot saves.",
       "adapter": "gen4recomp",
       "status": "active",
-      "generations": [3, 4],
-      "games": ["ruby", "sapphire", "emerald", "diamond", "pearl", "platinum", "heartgold", "soulsilver"],
+      "generations": [
+        3,
+        4
+      ],
+      "games": [
+        "ruby",
+        "sapphire",
+        "emerald",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver"
+      ],
       "upstream_repo": "https://github.com/sohamb117/gen4recomp",
       "fallback_repos": [],
       "pinned_version": "build-64c58c9ef",
-      "acquisition_modes": ["managed_release", "local_build", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "local_build",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "nativeplat*",
-      "launch_args": ["--game", "{game_id}", "--slot", "{slot_name}"],
+      "launch_args": [
+        "--game",
+        "{game_id}",
+        "--slot",
+        "{slot_name}"
+      ],
       "save_type": "file",
       "requires_portable_marker": true,
       "port_system": "NDS",
       "port_folder": "Pokemon-gen4recomp",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-gen4recomp", "tag_filter": "build-*", "pinned_tag": "build-64c58c9ef",
-         "assets": {"windows-x86_64": "nativeplat-windows-x64.zip", "linux-x86_64": "nativeplat-linux-x64.tar.gz"}},
-        {"kind": "upstream_release", "repo": "Hailey-Ross/gen4recomp", "tag_filter": "windows-*", "pinned_tag": "windows-f46edf396",
-         "assets": {"windows-x86_64": "nativeplat-windows-x64.zip", "linux-x86_64": "nativeplat-linux-x64.tar.gz"}},
-        {"kind": "local_build", "repo": "https://github.com/sohamb117/gen4recomp", "ref": "main"}
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-gen4recomp",
+          "tag_filter": "build-*",
+          "pinned_tag": "build-64c58c9ef",
+          "assets": {
+            "windows-x86_64": "nativeplat-windows-x64.zip",
+            "linux-x86_64": "nativeplat-linux-x64.tar.gz"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "Hailey-Ross/gen4recomp",
+          "tag_filter": "windows-*",
+          "pinned_tag": "windows-f46edf396",
+          "assets": {
+            "windows-x86_64": "nativeplat-windows-x64.zip",
+            "linux-x86_64": "nativeplat-linux-x64.tar.gz"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/sohamb117/gen4recomp",
+          "ref": "main"
+        }
       ]
     },
     {
@@ -58,12 +132,21 @@
       "description": "Native Pokémon Black / White port; saves and game data stay in its port folder.",
       "adapter": "eidos",
       "status": "active",
-      "generations": [5],
-      "games": ["black", "white"],
+      "generations": [
+        5
+      ],
+      "games": [
+        "black",
+        "white"
+      ],
       "upstream_repo": "https://github.com/Project-Holon/eidos",
       "fallback_repos": [],
       "pinned_version": "v0.2.9",
-      "acquisition_modes": ["managed_release", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "eidos*",
       "save_type": "file",
       "requires_portable_marker": true,
@@ -71,8 +154,26 @@
       "port_folder": "PokemonBW-eidos",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "Project-Holon/eidos", "tag_filter": "semver", "pinned_tag": "v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-bw-eidos-*", "pinned_tag": "mirror-bw-eidos-v0.2.9", "assets": {"windows-x86_64": "eidos-standalone-*-windows.zip", "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"}}
+        {
+          "kind": "upstream_release",
+          "repo": "Project-Holon/eidos",
+          "tag_filter": "semver",
+          "pinned_tag": "v0.2.9",
+          "assets": {
+            "windows-x86_64": "eidos-standalone-*-windows.zip",
+            "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-bw-eidos-*",
+          "pinned_tag": "mirror-bw-eidos-v0.2.9",
+          "assets": {
+            "windows-x86_64": "eidos-standalone-*-windows.zip",
+            "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"
+          }
+        }
       ]
     },
     {
@@ -81,13 +182,21 @@
       "description": "Placeholder adapter tracking upstream Gen 5 Black 2 / White 2 static recompilation. Save Vault & BYOB remain active.",
       "adapter": "b2w2",
       "status": "stub",
-      "generations": [5],
-      "games": ["black2", "white2"],
+      "generations": [
+        5
+      ],
+      "games": [
+        "black2",
+        "white2"
+      ],
       "upstream_repo": "https://github.com/CallanCampos/Frigate",
       "symbol_repo": "https://github.com/fuddlesworth/pokebw2",
       "fallback_repos": [],
       "pinned_version": "pending",
-      "acquisition_modes": ["custom_url", "byob"],
+      "acquisition_modes": [
+        "custom_url",
+        "byob"
+      ],
       "save_type": "file",
       "port_system": "NDS",
       "port_folder": "PokemonB2W2-Frigate",
@@ -100,23 +209,53 @@
       "description": "Gen 6–7 Nintendo 3DS ARM11 static recompiler + Zakuro native runtime with auto-pause while playing.",
       "adapter": "ds3_zakuro",
       "status": "active",
-      "generations": [6, 7],
-      "games": ["x", "y", "omega_ruby", "alpha_sapphire", "sun", "moon", "ultra_sun", "ultra_moon"],
+      "generations": [
+        6,
+        7
+      ],
+      "games": [
+        "x",
+        "y",
+        "omega_ruby",
+        "alpha_sapphire",
+        "sun",
+        "moon",
+        "ultra_sun",
+        "ultra_moon"
+      ],
       "upstream_repo": "https://github.com/fearkov/zakuro",
       "recompiler_repo": "https://github.com/fearkov/3dsrecomp",
       "fallback_repos": [],
       "pinned_version": "build-3483e6f-1f4a88b",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "zakuro*",
-      "launch_args": ["{rom_path}"],
+      "launch_args": [
+        "{rom_path}"
+      ],
       "save_type": "directory",
       "port_system": "3DS",
       "port_folder": "Pokemon-3dsrecomp-zakuro",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-zakuro", "tag_filter": "build-*", "pinned_tag": "build-3483e6f-1f4a88b",
-         "assets": {"windows-x86_64": "omnicapsule-3ds-windows-x64.zip", "linux-x86_64": "omnicapsule-3ds-linux-x64.tar.gz"}},
-        {"kind": "local_build", "repo": "https://github.com/fearkov/zakuro"}
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-zakuro",
+          "tag_filter": "build-*",
+          "pinned_tag": "build-3483e6f-1f4a88b",
+          "assets": {
+            "windows-x86_64": "omnicapsule-3ds-windows-x64.zip",
+            "linux-x86_64": "omnicapsule-3ds-linux-x64.tar.gz"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/fearkov/zakuro"
+        }
       ]
     },
     {
@@ -125,14 +264,26 @@
       "description": "LASRecomp-based Switch native recompilation for Pokémon: Let's Go, Pikachu! & Eevee! (Gen 7.5, 4K/60fps).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [7],
-      "games": ["lets_go_pikachu", "lets_go_eevee"],
+      "generations": [
+        7
+      ],
+      "games": [
+        "lets_go_pikachu",
+        "lets_go_eevee"
+      ],
       "upstream_repo": "https://github.com/raulzrrs/letsgo-recomp",
       "fallback_repos": [],
       "pinned_version": "v0.7.8",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "*letsgo*",
-      "launch_args": ["{rom_path}"],
+      "launch_args": [
+        "{rom_path}"
+      ],
       "save_type": "directory",
       "save_dir_template": "save/save_0",
       "preserve_logs_dir": "logs",
@@ -140,9 +291,28 @@
       "port_folder": "PokemonLetsGo-letsgo-recomp",
       "prepare": "none",
       "sources": [
-        {"kind": "upstream_release", "repo": "raulzrrs/letsgo-recomp", "tag_filter": "semver", "pinned_tag": "v0.7.8", "assets": {"windows-x86_64": "LetsGoRecomp-*-windows.zip"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-letsgo-recomp-*", "pinned_tag": "mirror-letsgo-recomp-v0.7.8", "assets": {"windows-x86_64": "LetsGoRecomp-*-windows.zip"}},
-        {"kind": "local_build", "repo": "https://github.com/raulzrrs/letsgo-recomp"}
+        {
+          "kind": "upstream_release",
+          "repo": "raulzrrs/letsgo-recomp",
+          "tag_filter": "semver",
+          "pinned_tag": "v0.7.8",
+          "assets": {
+            "windows-x86_64": "LetsGoRecomp-*-windows.zip"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-letsgo-recomp-*",
+          "pinned_tag": "mirror-letsgo-recomp-v0.7.8",
+          "assets": {
+            "windows-x86_64": "LetsGoRecomp-*-windows.zip"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/raulzrrs/letsgo-recomp"
+        }
       ]
     },
     {
@@ -151,14 +321,28 @@
       "description": "Switch native recompilation for Pokémon Sword & Shield (Gen 8, v1.3.2 + DLC; extracted exefs/ + romfs/).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [8],
-      "games": ["sword", "shield"],
+      "generations": [
+        8
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ],
       "upstream_repo": "https://github.com/raulzrrs/swsh-recomp",
-      "fallback_repos": ["https://github.com/voerasdotcom/swsh-recomp"],
+      "fallback_repos": [
+        "https://github.com/voerasdotcom/swsh-recomp"
+      ],
       "pinned_version": "v0.3.3",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "*swsh*",
-      "launch_args": ["{rom_path}"],
+      "launch_args": [
+        "{rom_path}"
+      ],
       "save_type": "directory",
       "save_dir_template": "save-{short_game_id}",
       "preserve_logs_dir": "logs",
@@ -166,9 +350,28 @@
       "port_folder": "PokemonSword-SwShRecomp",
       "prepare": "none",
       "sources": [
-        {"kind": "upstream_release", "repo": "raulzrrs/swsh-recomp", "tag_filter": "semver", "pinned_tag": "v0.3.3", "assets": {"windows-x86_64": "SwShRecomp-*-windows.zip"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-swsh-recomp-*", "pinned_tag": "mirror-swsh-recomp-v0.3.3", "assets": {"windows-x86_64": "SwShRecomp-*-windows.zip"}},
-        {"kind": "local_build", "repo": "https://github.com/raulzrrs/swsh-recomp"}
+        {
+          "kind": "upstream_release",
+          "repo": "raulzrrs/swsh-recomp",
+          "tag_filter": "semver",
+          "pinned_tag": "v0.3.3",
+          "assets": {
+            "windows-x86_64": "SwShRecomp-*-windows.zip"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-swsh-recomp-*",
+          "pinned_tag": "mirror-swsh-recomp-v0.3.3",
+          "assets": {
+            "windows-x86_64": "SwShRecomp-*-windows.zip"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/raulzrrs/swsh-recomp"
+        }
       ]
     },
     {
@@ -177,12 +380,22 @@
       "description": "True AOT ARM64 static recompilation for Pokémon Brilliant Diamond & Shining Pearl (Gen 8, Vulkan/Metal; isolated per-slot saves via BDSP_SAVE).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [8],
-      "games": ["brilliant_diamond", "shining_pearl"],
+      "generations": [
+        8
+      ],
+      "games": [
+        "brilliant_diamond",
+        "shining_pearl"
+      ],
       "upstream_repo": "https://github.com/Veemyu/strahlender-xnu",
       "fallback_repos": [],
       "pinned_version": "installer-v0.1.6",
-      "acquisition_modes": ["local_build", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "local_build",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "BDSP*",
       "launch_args": [],
       "launch_env": {
@@ -196,9 +409,34 @@
       "port_folder": "PokemonBDSP-strahlender-xnu",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_installer", "repo": "Veemyu/strahlender-xnu", "tag_filter": "installer-v*", "pinned_tag": "installer-v0.1.6", "assets": {"windows-x86_64": "Strahlender-Installer-x86_64.exe", "linux-x86_64": "Strahlender-Installer-x86_64.AppImage", "linux-aarch64": "Strahlender-Installer-aarch64.AppImage"}, "install_as": "strahlender-xnu-installer"},
-        {"kind": "upstream_installer", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-bdsp-strahlender-*", "pinned_tag": "mirror-bdsp-strahlender-installer-v0.1.6", "assets": {"windows-x86_64": "Strahlender-Installer-x86_64.exe", "linux-x86_64": "Strahlender-Installer-x86_64.AppImage", "linux-aarch64": "Strahlender-Installer-aarch64.AppImage"}, "install_as": "strahlender-xnu-installer"},
-        {"kind": "local_build", "repo": "https://github.com/Veemyu/strahlender-xnu"}
+        {
+          "kind": "upstream_installer",
+          "repo": "Veemyu/strahlender-xnu",
+          "tag_filter": "installer-v*",
+          "pinned_tag": "installer-v0.1.6",
+          "assets": {
+            "windows-x86_64": "Strahlender-Installer-x86_64.exe",
+            "linux-x86_64": "Strahlender-Installer-x86_64.AppImage",
+            "linux-aarch64": "Strahlender-Installer-aarch64.AppImage"
+          },
+          "install_as": "strahlender-xnu-installer"
+        },
+        {
+          "kind": "upstream_installer",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-bdsp-strahlender-*",
+          "pinned_tag": "mirror-bdsp-strahlender-installer-v0.1.6",
+          "assets": {
+            "windows-x86_64": "Strahlender-Installer-x86_64.exe",
+            "linux-x86_64": "Strahlender-Installer-x86_64.AppImage",
+            "linux-aarch64": "Strahlender-Installer-aarch64.AppImage"
+          },
+          "install_as": "strahlender-xnu-installer"
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/Veemyu/strahlender-xnu"
+        }
       ]
     },
     {
@@ -207,14 +445,27 @@
       "description": "Vulkan Switch native recompilation for Pokémon Legends: Arceus (Gen 8, Windows & Linux AppImage).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [8],
-      "games": ["legends_arceus"],
+      "generations": [
+        8
+      ],
+      "games": [
+        "legends_arceus"
+      ],
       "upstream_repo": "https://github.com/fabioschmidt01/PokeL-ARecomp",
-      "fallback_repos": ["https://github.com/CarlosExabyte/Arceuszada"],
+      "fallback_repos": [
+        "https://github.com/CarlosExabyte/Arceuszada"
+      ],
       "pinned_version": "v0.27.3",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "*PokeL-A*",
-      "launch_args": ["{rom_path}"],
+      "launch_args": [
+        "{rom_path}"
+      ],
       "save_type": "directory",
       "save_dir_template": "save/save_0",
       "preserve_logs_dir": "logs",
@@ -222,9 +473,30 @@
       "port_folder": "PokemonLegendsArceus-pla-recomp",
       "prepare": "none",
       "sources": [
-        {"kind": "upstream_release", "repo": "fabioschmidt01/PokeL-ARecomp", "tag_filter": "semver", "pinned_tag": "v0.27.3", "assets": {"windows-x86_64": "PokeL-ARecomp-windows-x64.zip", "linux-x86_64": "PokeL-ARecomp-v*-linux-x86_64.tar.gz"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-pla-recomp-*", "pinned_tag": "mirror-pla-recomp-v0.27.3", "assets": {"windows-x86_64": "PokeL-ARecomp-windows-x64.zip", "linux-x86_64": "PokeL-ARecomp-v*-linux-x86_64.tar.gz"}},
-        {"kind": "local_build", "repo": "https://github.com/fabioschmidt01/PokeL-ARecomp"}
+        {
+          "kind": "upstream_release",
+          "repo": "fabioschmidt01/PokeL-ARecomp",
+          "tag_filter": "semver",
+          "pinned_tag": "v0.27.3",
+          "assets": {
+            "windows-x86_64": "PokeL-ARecomp-windows-x64.zip",
+            "linux-x86_64": "PokeL-ARecomp-v*-linux-x86_64.tar.gz"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-pla-recomp-*",
+          "pinned_tag": "mirror-pla-recomp-v0.27.3",
+          "assets": {
+            "windows-x86_64": "PokeL-ARecomp-windows-x64.zip",
+            "linux-x86_64": "PokeL-ARecomp-v*-linux-x86_64.tar.gz"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/fabioschmidt01/PokeL-ARecomp"
+        }
       ]
     },
     {
@@ -233,25 +505,64 @@
       "description": "Vulkan Switch native recompilation for Pokémon Scarlet & Violet (Gen 9, DLSS/FSR, DLC + Compass mods).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [9],
-      "games": ["scarlet", "violet"],
+      "generations": [
+        9
+      ],
+      "games": [
+        "scarlet",
+        "violet"
+      ],
       "upstream_repo": "https://github.com/privacymatters42069-del/PokiNative",
       "fallback_repos": [],
-      "pinned_version": "0.5.0",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "pinned_version": "0.7.0",
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "*PokiNative*|KarPur*Launcher*",
-      "launch_args": ["--play", "--target", "{install}"],
+      "launch_args": [
+        "--play",
+        "--target",
+        "{install}"
+      ],
       "save_type": "directory",
       "save_dir_template": "save/save_0",
       "preserve_logs_dir": "logs",
       "port_system": "Switch",
       "port_folder": "PokemonScarletViolet-PokiNative",
-      "port_folders": {"pokemon-scarlet": "PokemonScarlet-PokiNative", "pokemon-violet": "PokemonViolet-PokiNative"},
+      "port_folders": {
+        "pokemon-scarlet": "PokemonScarlet-PokiNative",
+        "pokemon-violet": "PokemonViolet-PokiNative"
+      },
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "privacymatters42069-del/PokiNative", "tag_filter": "semver", "pinned_tag": "0.5.0", "assets": {"windows-x86_64": "PokiNative-*-Windows-x64.zip", "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-sv-pokinative-*", "pinned_tag": "mirror-sv-pokinative-0.5.0", "assets": {"windows-x86_64": "PokiNative-*-Windows-x64.zip", "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"}},
-        {"kind": "local_build", "repo": "https://github.com/privacymatters42069-del/PokiNative", "ref": "testing"}
+        {
+          "kind": "upstream_release",
+          "repo": "privacymatters42069-del/PokiNative",
+          "tag_filter": "semver",
+          "pinned_tag": "0.7.0",
+          "assets": {
+            "windows-x86_64": "PokiNative-*-Windows-x64.zip",
+            "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-sv-pokinative-*",
+          "pinned_tag": "mirror-sv-pokinative-0.5.0",
+          "assets": {
+            "windows-x86_64": "PokiNative-*-Windows-x64.zip",
+            "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/privacymatters42069-del/PokiNative",
+          "ref": "testing"
+        }
       ]
     },
     {
@@ -260,14 +571,26 @@
       "description": "LASRecomp Vulkan native port for Pokémon Legends: Z-A (Gen 9, 60fps, P2P/LAN, native --profile=<slot> CLI).",
       "adapter": "manifest",
       "status": "active",
-      "generations": [9],
-      "games": ["legends_za"],
+      "generations": [
+        9
+      ],
+      "games": [
+        "legends_za"
+      ],
       "upstream_repo": "https://github.com/Hexveil404/PokeZ-ARecomp",
       "fallback_repos": [],
       "pinned_version": "v0.1.30",
-      "acquisition_modes": ["managed_release", "quiver_autodiscovery", "custom_url", "byob"],
+      "acquisition_modes": [
+        "managed_release",
+        "quiver_autodiscovery",
+        "custom_url",
+        "byob"
+      ],
       "binary_glob": "*PokeZ-A*|lasrecomp*",
-      "launch_args": ["--play", "--profile={slot_name}"],
+      "launch_args": [
+        "--play",
+        "--profile={slot_name}"
+      ],
       "save_type": "directory",
       "save_dir_template": "profiles/{slot_slug}/save",
       "preserve_logs_dir": "logs",
@@ -275,9 +598,31 @@
       "port_folder": "PokemonLegendsZA-za-recomp",
       "prepare": "per_rom",
       "sources": [
-        {"kind": "upstream_release", "repo": "Hexveil404/PokeZ-ARecomp", "tag_filter": "semver", "pinned_tag": "v0.1.30", "assets": {"windows-x86_64": "ZA-Recomp-windows.zip", "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"}},
-        {"kind": "upstream_release", "repo": "SingleBanana2632/omnicapsule-engines", "tag_filter": "mirror-za-recomp-*", "pinned_tag": "mirror-za-recomp-v0.1.30", "assets": {"windows-x86_64": "ZA-Recomp-windows.zip", "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"}},
-        {"kind": "local_build", "repo": "https://github.com/Hexveil404/PokeZ-ARecomp", "ref": "pokemon-za"}
+        {
+          "kind": "upstream_release",
+          "repo": "Hexveil404/PokeZ-ARecomp",
+          "tag_filter": "semver",
+          "pinned_tag": "v0.1.30",
+          "assets": {
+            "windows-x86_64": "ZA-Recomp-windows.zip",
+            "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"
+          }
+        },
+        {
+          "kind": "upstream_release",
+          "repo": "SingleBanana2632/omnicapsule-engines",
+          "tag_filter": "mirror-za-recomp-*",
+          "pinned_tag": "mirror-za-recomp-v0.1.30",
+          "assets": {
+            "windows-x86_64": "ZA-Recomp-windows.zip",
+            "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"
+          }
+        },
+        {
+          "kind": "local_build",
+          "repo": "https://github.com/Hexveil404/PokeZ-ARecomp",
+          "ref": "pokemon-za"
+        }
       ]
     }
   ]
