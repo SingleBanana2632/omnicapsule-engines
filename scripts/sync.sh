@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sync every fork in forks.tsv with its upstream, wait for the release build and move the registry pin.
+# Sync every fork in forks.tsv with its upstream, wait for the release build and move the registry pin; also ship
+# our own commits to a fork when upstream has not moved, and move the pins of engines we do not build.
 # Env: GH_TOKEN (SYNC_TOKEN: forks + this repo), DRY_RUN=1 (push nothing, disable nothing, open no issues).
 # Problems with one fork become an "Engine sync: ..." issue; only failures of the sync itself exit non-zero.
 set -uo pipefail
@@ -76,17 +77,36 @@ wait_build() { # repo jq-filter fork
     return 1
 }
 
-pin() { # engine_id building_fork
-    local id="$1" repo="$OWNER/$2" tag old tmp
-    tag=$(gh release list -R "$repo" --limit 1 --json tagName -q '.[0].tagName') || { fail "cannot list releases of $repo"; return 1; }
-    [ -n "$tag" ] || { fail "$repo has no release"; return 1; }
+# Newest release of a repo that is not a draft or prerelease, passes tag_filter and ships an asset for every glob:
+# the release the app itself would pick (resolver.rs newest_with_asset, registry.rs matches_binary_glob).
+newest_release() { # repo tag_filter globs-json
+    gh api "repos/$1/releases?per_page=100" | jq -r --arg filter "$2" --argjson globs "$3" '
+        def rx: ascii_downcase | split("|")
+            | map(gsub("(?<c>[.+^$(){}\\[\\]\\\\])"; "\\\(.c)") | gsub("\\*"; ".*") | gsub("\\?"; "."))
+            | "^(" + join("|") + ")$";
+        def tag_ok: if $filter == "" then true elif $filter == "semver" then test("^v?[0-9]+(\\.[0-9]+)+$")
+            else ascii_downcase | test($filter | rx) end;
+        [.[] | select((.draft or .prerelease) | not) | select(.tag_name | tag_ok) | . as $r
+             | select($globs | all(. as $g | $r.assets | map(.name | ascii_downcase | test($g | rx)) | any))
+        ][0].tag_name // empty'
+}
+
+# Move one release source's pin to its newest qualifying release.
+pin() { # engine_id repo
+    local id="$1" repo="$2" src tag old tmp
+    src=$(jq -c --arg id "$id" --arg repo "$repo" \
+        '[.engines[] | select(.id == $id) | .sources[] | select(.kind == "upstream_release" and .repo == $repo)][0] // empty' "$REGISTRY")
+    [ -n "$src" ] || { fail "registry has no release source $repo for $id"; return 1; }
+    tag=$(newest_release "$repo" "$(jq -r '.tag_filter // ""' <<< "$src")" "$(jq -c '[.assets[]] | unique' <<< "$src")") ||
+        { fail "cannot list releases of $repo"; return 1; }
+    [ -n "$tag" ] || { summary "no release of $repo ships every asset; pin unchanged"; return 0; }
     # "tag version": the version the app's update check reads follows the tag only for the first (preferred) release source.
     old=$(jq -r --arg id "$id" --arg repo "$repo" \
         '.engines[] | select(.id == $id) | ([.sources[] | select(.kind == "upstream_release")][0].repo == $repo) as $first
          | .pinned_version as $version | .sources[] | select(.kind == "upstream_release" and .repo == $repo)
          | "\(.pinned_tag) \(if $first then $version else .pinned_tag end)"' "$REGISTRY")
-    [ -n "$old" ] || { fail "registry has no release source $repo for $id"; return 1; }
     if [ "$old" = "$tag $tag" ]; then summary "pin already $tag"; return 0; fi
+    if dry; then summary "would pin $id ($repo) → $tag"; return 0; fi
     tmp=$(mktemp)
     jq --arg id "$id" --arg repo "$repo" --arg tag "$tag" --arg today "$(date -u +%F)" \
         '.updated_at = $today | (.engines[] | select(.id == $id)) |=
@@ -97,7 +117,37 @@ pin() { # engine_id building_fork
     git -C "$ROOT" -c user.name=omnicapsule-sync -c user.email=sync@omnicapsule.invalid \
         commit -q -m "sync: $id → $tag" -- engines_registry.json || { fail "cannot commit the pin"; return 1; }
     git -C "$ROOT" pull -q --rebase origin main && git -C "$ROOT" push -q origin HEAD:main || { fail "cannot push the pin"; return 1; }
-    summary "pinned $id → $tag"
+    summary "pinned $id ($repo) → $tag"
+}
+
+# Start the release build in another repo (the 3DS bundle in omnicapsule-zakuro) and wait for it.
+build_elsewhere() { # fork builder
+    local last
+    last=$(find_run "$OWNER/$2" true | jq -r '.databaseId // 0')
+    gh workflow run "$RELEASE_WORKFLOW" -R "$OWNER/$2" --ref omnicapsule || { fail "cannot start the build in $2"; return 1; }
+    wait_build "$OWNER/$2" ".event == \"workflow_dispatch\" and .databaseId > ${last:-0}" "$1"
+}
+
+# Upstream has not moved, but our own commits on omnicapsule may have: get them into the registry.
+# Self-building forks already built them on push, so only the pin moves. A fork built elsewhere is in the pinned
+# tag as its last 7-character sha (build-<zakuro sha7>-<3dsrecomp sha7>); a different head means a new build.
+ship_own() { # fork engine builds (cwd: the fork's omnicapsule clone)
+    local fork="$1" engine="$2" builds="$3" repo pinned head
+    if [ "$builds" = self ]; then pin "$engine" "$OWNER/$fork"; return; fi
+    repo="$OWNER/$builds"
+    pin "$engine" "$repo" || return 1
+    pinned=$(jq -r --arg id "$engine" --arg repo "$repo" \
+        '[.engines[] | select(.id == $id) | .sources[] | select(.kind == "upstream_release" and .repo == $repo)][0].pinned_tag // ""' "$REGISTRY")
+    head=$(git rev-parse HEAD)
+    pinned="${pinned##*-}"
+    [ "$pinned" = "${head::7}" ] && return 0
+    if git cat-file -e "$pinned^{commit}" 2>/dev/null &&
+        [ -z "$(git diff --name-only "$pinned" "$head" | grep -vE '(\.md$|^docs/)')" ]; then
+        summary "only docs changed since $pinned, no build"; return 0
+    fi
+    if dry; then summary "would build $builds for ${head::7} and pin it"; return 0; fi
+    build_elsewhere "$fork" "$builds" || return 0
+    pin "$engine" "$repo"
 }
 
 sync_row() { # fork upstream branch engine builds keep drop
@@ -115,6 +165,7 @@ sync_row() { # fork upstream branch engine builds keep drop
     if [ "$up" = "$main" ] && git merge-base --is-ancestor "$main" HEAD; then
         summary "up to date (${up::7})"
         guard "$fork" "$keep"
+        ship_own "$fork" "$engine" "$builds"
         return
     fi
 
@@ -168,7 +219,6 @@ sync_row() { # fork upstream branch engine builds keep drop
         guard "$fork" "$keep"
         return
     fi
-    last=$(find_run "$OWNER/$builder" true | jq -r '.databaseId // 0')
     git push -q origin omnicapsule || { fail "cannot push omnicapsule"; guard "$fork" "$keep"; return 1; }
     guard "$fork" "$keep"
 
@@ -177,11 +227,9 @@ sync_row() { # fork upstream branch engine builds keep drop
         if [ -z "$(grep -vE '(\.md$|^docs/)' <<< "$changed")" ]; then summary "merged ${up::7} (docs only, no build)"; return; fi
         wait_build "$OWNER/$builder" ".headSha == \"$head\"" "$fork" || return 0
     else
-        gh workflow run "$RELEASE_WORKFLOW" -R "$OWNER/$builder" --ref omnicapsule ||
-            { fail "cannot start the build in $builder"; return 1; }
-        wait_build "$OWNER/$builder" ".event == \"workflow_dispatch\" and .databaseId > ${last:-0}" "$fork" || return 0
+        build_elsewhere "$fork" "$builder" || return 0
     fi
-    pin "$engine" "$builder"
+    pin "$engine" "$OWNER/$builder"
 }
 
 while IFS=$'\t' read -r -u 3 fork upstream branch engine builds keep drop; do
@@ -189,5 +237,25 @@ while IFS=$'\t' read -r -u 3 fork upstream branch engine builds keep drop; do
     ROW="$fork"
     (sync_row "$fork" "$upstream" "$branch" "$engine" "$builds" "$keep" "${drop:--}") || FAILED=1
 done 3< <(tail -n +2 "$ROOT/forks.tsv" | tr -d '\r')
+
+# Engines we do not build (eidos, the Switch recomps, their mirror-* copies here): pin each release source to the
+# newest release the app would pick. The app's update check already offers that release to installed users.
+ours=$(tail -n +2 "$ROOT/forks.tsv" | tr -d '\r' | awk -F'\t' -v o="$OWNER/" 'NF { print o $1; if ($5 != "self") print o $5 }')
+pin_others() { # mirrors: 1 = only this repo's mirror-* sources, 0 = every other non-fork source
+    local id repo
+    while IFS=$'\t' read -r -u 3 id repo; do
+        [ -n "$id" ] || continue
+        grep -qxF "$repo" <<< "$ours" && continue
+        if [ "$1" = 1 ]; then [ "$repo" = "$SELF" ] || continue; else [ "$repo" != "$SELF" ] || continue; fi
+        ROW="$id ($repo)"
+        pin "$id" "$repo" || FAILED=1
+    done 3< <(jq -r '.engines[] | .id as $id | .sources[] | select(.kind == "upstream_release") | [$id, .repo] | @tsv' "$REGISTRY" | tr -d '\r')
+}
+pin_others 0
+# Pushes made with the workflow's own token start no workflows, so mirror.yml would not see these pins until its
+# weekly run: mirror the new upstream pins here, then pin the mirror-* sources to them in the same run.
+ROW=mirror
+bash "$ROOT/scripts/mirror.sh" || FAILED=1
+pin_others 1
 
 exit "$FAILED"

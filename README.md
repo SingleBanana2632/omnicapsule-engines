@@ -10,6 +10,11 @@ The launcher reads `engines_registry.json` from `main`:
 ## Workflows
 - `sync.yml` (`scripts/sync.sh`, twice daily and on demand): fast-forwards each fork's `main` to upstream, merges
   it into `omnicapsule`, waits for the fork's release build and writes the new `build-…` tag into the registry.
+  When upstream has not moved it still ships our own fork commits: it pins the newest release of a self-building
+  fork, and starts the 3DS bundle build when `omnicapsule-3dsrecomp`'s head differs from the sha at the end of the
+  pinned `build-<zakuro>-<3dsrecomp>` tag. It also pins every other release source (eidos, the Switch recomps,
+  `mirror-*`) to the newest release that passes its `tag_filter` and ships every asset, the release the app picks.
+  It runs `mirror.sh` itself between pinning upstream and `mirror-*` sources, since its own pushes start no workflows.
   A manual run with `dry_run` only prints what it would do.
 - `mirror.yml` (`scripts/mirror.sh`, on registry changes, weekly and on demand): copies the pinned upstream release
   assets of download-only engines, unmodified and with the upstream license, into `mirror-<engine>-<tag>` releases
@@ -35,7 +40,7 @@ apart from comments.
 - **license changed:** the merge touches `LICENSE*`. Read the change, then merge by hand if it is acceptable.
 - **new upstream workflow / upstream workflow disabled:** review the file, then list it in `forks.tsv`.
 - **build failed:** open the run link, fix on the fork's `omnicapsule` branch. The pin stays on the last good build
-  and moves on the next sync that builds; after a manual fix, update `pinned_tag` here if upstream has not moved.
+  and moves on the next sync once a fixed build succeeds, even if upstream has not moved.
 
 ## Rotating `SYNC_TOKEN`
 Create a new fine-grained token (resource owner `SingleBanana2632`; repos `omnicapsule-gen4recomp`, `-zakuro`,
