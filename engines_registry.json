@@ -552,7 +552,7 @@
           "kind": "upstream_release",
           "repo": "SingleBanana2632/omnicapsule-engines",
           "tag_filter": "mirror-sv-pokinative-*",
-          "pinned_tag": "mirror-sv-pokinative-0.5.0",
+          "pinned_tag": "mirror-sv-pokinative-0.7.0",
           "assets": {
             "windows-x86_64": "PokiNative-*-Windows-x64.zip",
             "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"
