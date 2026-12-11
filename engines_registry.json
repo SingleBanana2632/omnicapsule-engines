@@ -612,7 +612,7 @@
           "kind": "upstream_release",
           "repo": "SingleBanana2632/omnicapsule-engines",
           "tag_filter": "mirror-za-recomp-*",
-          "pinned_tag": "mirror-za-recomp-v0.1.30",
+          "pinned_tag": "mirror-za-recomp-v0.1.31",
           "assets": {
             "windows-x86_64": "ZA-Recomp-windows.zip",
             "linux-x86_64": "ZA-Recomp-v*-linux-x86_64.zip"
