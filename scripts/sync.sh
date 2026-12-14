@@ -79,6 +79,7 @@ wait_build() { # repo jq-filter fork
 
 # Newest release of a repo that is not a draft or prerelease, passes tag_filter and ships an asset for every glob:
 # the release the app itself would pick (resolver.rs newest_with_asset, registry.rs matches_binary_glob).
+# Newest by publish date: GitHub's list order is not by date (it put build-cd719d6ed before build-64c58c9ef).
 newest_release() { # repo tag_filter globs-json
     gh api "repos/$1/releases?per_page=100" | jq -r --arg filter "$2" --argjson globs "$3" '
         def rx: ascii_downcase | split("|")
@@ -86,7 +87,7 @@ newest_release() { # repo tag_filter globs-json
             | "^(" + join("|") + ")$";
         def tag_ok: if $filter == "" then true elif $filter == "semver" then test("^v?[0-9]+(\\.[0-9]+)+$")
             else ascii_downcase | test($filter | rx) end;
-        [.[] | select((.draft or .prerelease) | not) | select(.tag_name | tag_ok) | . as $r
+        [sort_by(.published_at // "") | reverse | .[] | select((.draft or .prerelease) | not) | select(.tag_name | tag_ok) | . as $r
              | select($globs | all(. as $g | $r.assets | map(.name | ascii_downcase | test($g | rx)) | any))
         ][0].tag_name // empty'
 }
