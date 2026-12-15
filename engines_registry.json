@@ -4,10 +4,10 @@
   "notes": "Pinned upstream references for pokelauncher. All engines support BYOB Local Folder and Custom Fork URL overrides so upstream removals never break installed games.",
   "engines": [
     {
-      "id": "pokerecomp-gen1-3",
-      "name": "PokeRecomp Gen 1-3 (Headless)",
+      "id": "omnicapsule-gen1-3",
+      "name": "OmniCapsule Gen 1-3 (Headless)",
       "description": "Stripped MIT headless Gen 1–3 static recompilation runtime (per-game builds, SDL2/GLSL shaders, QoL hooks, pure raw .sav Save Vault).",
-      "adapter": "pokerecomp_gen1_3",
+      "adapter": "omnicapsule_gen1_3",
       "status": "active",
       "generations": [
         1,
@@ -36,7 +36,7 @@
         "custom_url",
         "byob"
       ],
-      "binary_glob": "pokerecomp-gen1-3*",
+      "binary_glob": "omnicapsule-gen1-3*",
       "launch_args": [
         "--game",
         "{game_id}",
@@ -49,7 +49,7 @@
       ],
       "save_type": "file",
       "port_system": "Multi-system",
-      "port_folder": "Pokemon-PokeRecompGen1-3",
+      "port_folder": "Pokemon-OmniCapsuleGen1-3",
       "prepare": "per_rom",
       "sources": [
         {
