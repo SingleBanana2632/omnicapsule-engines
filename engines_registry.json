@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-16",
   "notes": "Pinned upstream references for pokelauncher. All engines support BYOB Local Folder and Custom Fork URL overrides so upstream removals never break installed games.",
   "engines": [
     {
@@ -29,7 +29,7 @@
       ],
       "upstream_repo": "https://github.com/SingleBanana2632/omnicapsule-gen1-3",
       "fallback_repos": [],
-      "pinned_version": "build-c8b63d0f8",
+      "pinned_version": "build-ec513ba74",
       "acquisition_modes": [
         "managed_release",
         "local_build",
@@ -56,7 +56,7 @@
           "kind": "upstream_release",
           "repo": "SingleBanana2632/omnicapsule-gen1-3",
           "tag_filter": "build-*",
-          "pinned_tag": "build-c8b63d0f8",
+          "pinned_tag": "build-ec513ba74",
           "assets": {
             "windows-x86_64": "omnicapsule-gen1-3-windows-x64.zip",
             "linux-x86_64": "omnicapsule-gen1-3-linux-x64.tar.gz"
