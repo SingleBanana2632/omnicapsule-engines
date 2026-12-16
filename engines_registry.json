@@ -525,7 +525,7 @@
       ],
       "upstream_repo": "https://github.com/privacymatters42069-del/PokiNative",
       "fallback_repos": [],
-      "pinned_version": "0.7.4",
+      "pinned_version": "0.7.5",
       "acquisition_modes": [
         "managed_release",
         "quiver_autodiscovery",
@@ -553,7 +553,7 @@
           "kind": "upstream_release",
           "repo": "privacymatters42069-del/PokiNative",
           "tag_filter": "semver",
-          "pinned_tag": "0.7.4",
+          "pinned_tag": "0.7.5",
           "assets": {
             "windows-x86_64": "PokiNative-*-Windows-x64.zip",
             "linux-x86_64": "PokiNative-*-linux-x86_64.AppImage"
