@@ -152,7 +152,7 @@
       ],
       "upstream_repo": "https://github.com/Project-Holon/eidos",
       "fallback_repos": [],
-      "pinned_version": "v0.2.10",
+      "pinned_version": "v0.2.13",
       "acquisition_modes": [
         "managed_release",
         "custom_url",
@@ -169,7 +169,7 @@
           "kind": "upstream_release",
           "repo": "Project-Holon/eidos",
           "tag_filter": "semver",
-          "pinned_tag": "v0.2.10",
+          "pinned_tag": "v0.2.13",
           "assets": {
             "windows-x86_64": "eidos-standalone-*-windows.zip",
             "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"
