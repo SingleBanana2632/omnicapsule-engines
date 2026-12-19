@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "notes": "Pinned upstream references for pokelauncher. All engines support BYOB Local Folder and Custom Fork URL overrides so upstream removals never break installed games.",
   "engines": [
     {
@@ -152,7 +152,7 @@
       ],
       "upstream_repo": "https://github.com/Project-Holon/eidos",
       "fallback_repos": [],
-      "pinned_version": "v0.2.9",
+      "pinned_version": "v0.2.10",
       "acquisition_modes": [
         "managed_release",
         "custom_url",
@@ -169,7 +169,7 @@
           "kind": "upstream_release",
           "repo": "Project-Holon/eidos",
           "tag_filter": "semver",
-          "pinned_tag": "v0.2.9",
+          "pinned_tag": "v0.2.10",
           "assets": {
             "windows-x86_64": "eidos-standalone-*-windows.zip",
             "linux-x86_64": "eidos-standalone-*-linux-x86_64.AppImage"
